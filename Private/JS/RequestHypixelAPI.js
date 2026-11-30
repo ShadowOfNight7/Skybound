@@ -1,5 +1,8 @@
+import { detailedLog } from "../../Other/JS/DetailedLog.js";
 const APIKey = process.env.APIKey
-export async function RequestHypixelAPI(endpoint, { playerUUID: undefined, profileUUID: undefined } = {}) {
+
+export async function RequestHypixelAPI(endpoint, { playerUUID, profileUUID } = {}) {
+    detailedLog("Requesting info from hypixel API, endpoint: " + endpoint)
     if (playerUUID != undefined) {
         requestLink = `https://api.hypixel.net/v2/${endpoint}?uuid=${playerUUID}`//&key=${APIKey}`
     }

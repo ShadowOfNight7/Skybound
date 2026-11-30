@@ -1,0 +1,1 @@
+powershell -NoExit -Command "node '%~dp0Private\JS\Index.js'"
