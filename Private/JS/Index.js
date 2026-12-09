@@ -25,8 +25,8 @@ app.get("/", (req, res) => {
 });
 
 app.get('/api/player-profiles', async (req, res) => {
-    detailedLog("User searched for player: " + req.uuid);
-    res.send(ProfileFetcher(req.uuid))
+    detailedLog("User searched for player: " + req.query.playerUUID);
+    res.send(await ProfileFetcher(req.query.playerUUID))
 });
 
 app.listen(5000, () => {
