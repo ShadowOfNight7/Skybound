@@ -1,4 +1,6 @@
-document.getElementById('playerNameSearch').addEventListener('submit', async function (event) {
+let selectedPlayerUUID = undefined;
+
+document.getElementById("playerNameSearch").addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const username = document.getElementById("playerNameField").value;
@@ -7,14 +9,26 @@ document.getElementById('playerNameSearch').addEventListener('submit', async fun
         `/api/username-to-uuid?username=${encodeURIComponent(username)}`
     );
 
-    const playerUUID = await UUIDResponse.text();
+    const playerUUIDs = await UUIDResponse.text();
 
     const playerProfilesInfo = await fetch(
-        `/api/player-profiles?playerUUID=${encodeURIComponent(playerUUID)}`
+        `/api/player-profiles?playerUUID=${encodeURIComponent(playerUUIDs)}`
     );
 
-    const playerProfilesInfoData = await playerProfilesInfo.json();
+    const processedPlayerProfilesInfo = await playerProfilesInfo.json();
 
-    document.getElementById("playerNameSearchOutput").innerText =
-        JSON.stringify(playerProfilesInfoData);
+    const playerProfilesSelect = document.getElementById("PlayerProfilesSelection");
+
+    for (const [profileName, profileUUID] of Object.entries(processedPlayerProfilesInfo)) {
+        const option = document.createElement("option");
+        option.value = profileUUID;
+        option.textContent = profileName;
+        playerProfilesSelect.appendChild(option);
+    };
+
+    selectedPlayerUUID = processedPlayerProfilesInfo[0][1];
+});
+
+document.getElementById("playerProfilesSelection").addEventListener("change", function () {
+    selectedPlayerUUID = document.getElementById("playerProfilesSelection").value;
 });
