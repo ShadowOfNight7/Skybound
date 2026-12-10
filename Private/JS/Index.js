@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import { fileURLToPath } from "url";
 import { ProfileFetcher } from "./PlayerProfilesFetcher.js";
 import { detailedLog } from "../../Other/JS/DetailedLog.js";
+import { usernameToUUID } from "./UsernameToUUID.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,9 +25,14 @@ app.get("/", (req, res) => {
     );
 });
 
-app.get('/api/player-profiles', async (req, res) => {
-    detailedLog("User searched for player: " + req.query.playerUUID);
+app.get("/api/player-profiles", async (req, res) => {
+    detailedLog("User searched for player: " + await req.query.playerUUID);
     res.send(await ProfileFetcher(req.query.playerUUID))
+});
+
+app.get("/api/username-to-uuid", async (req, res) => {
+    detailedLog("Pulling UUID for username: " + await req.query.username);
+    res.send(await usernameToUUID(req.query.username))
 });
 
 app.listen(5000, () => {
