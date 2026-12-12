@@ -23,10 +23,10 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(rootPath, "Public", "HTML", "Home.html"));
 });
 
-app.get("/api/pull-player-info", async (req, res) => {
+app.get("/api/pull-player-profile", async (req, res) => {
     const playerUUID = req.query.playerUUID;
 
-    detailedLog(`User searched for Hypixel player wither UUID: ${playerUUID}`);
+    detailedLog(`User searched for profiles from Hypixel player with UUID: ${playerUUID}`);
 
     res.send(await playerProfilesFetcher(playerUUID));
 });
