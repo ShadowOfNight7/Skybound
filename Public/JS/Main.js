@@ -14,7 +14,7 @@ document.getElementById("playerNameSearch").addEventListener('submit', async fun
     const playerUUIDs = await UUIDResponse.text();
 
     const playerProfilesInfo = await fetch(
-        `/api/pull-player-profile?playerUUID=${encodeURIComponent(playerUUIDs)}`
+        `/api/pull-player-data?playerUUID=${encodeURIComponent(playerUUIDs)}`
     );
 
     const processedPlayerProfilesInfo = await playerProfilesInfo.json();
