@@ -1,0 +1,54 @@
+-- database: Database.db
+PRAGMA foreign_keys = ON;
+
+DROP TABLE IF EXISTS profileData;
+
+DROP TABLE IF EXISTS playerData;
+
+-- Why are there two tables? Is it not redundant? It's to meet the task requirements :P
+CREATE TABLE
+    playerData (
+        playerUUID TEXT NOT NULL PRIMARY KEY,
+        playerName TEXT NOT NULL,
+        profileOneUUID TEXT,
+        profileTwoUUID TEXT,
+        profileThreeUUID TEXT,
+        profileFourUUID TEXT,
+        profileFiveUUID TEXT,
+        profileSixUUID TEXT,
+        timeLastUpdated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE
+    profileData (
+        profileUUID TEXT NOT NULL PRIMARY KEY,
+        playerUUID TEXT NOT NULL,
+        cuteName TEXT NOT NULL,
+        coinsInBank INTEGER NOT NULL,
+        timeLastUpdated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (playerUUID) REFERENCES playerData (playerUUID) ON DELETE CASCADE
+    );
+
+DROP TRIGGER IF EXISTS update_timeLastUpdated;
+
+CREATE TRIGGER update_timeLastUpdated AFTER
+UPDATE ON profileData FOR EACH ROW WHEN NEW.timeLastUpdated = OLD.timeLastUpdated BEGIN
+UPDATE profileData
+SET
+    timeLastUpdated = CURRENT_TIMESTAMP
+WHERE
+    profileUUID = NEW.profileUUID;
+
+END;
+
+DROP TRIGGER IF EXISTS update_player_timeLastUpdated;
+
+CREATE TRIGGER update_player_timeLastUpdated AFTER
+UPDATE ON playerData FOR EACH ROW WHEN NEW.timeLastUpdated = OLD.timeLastUpdated BEGIN
+UPDATE playerData
+SET
+    timeLastUpdated = CURRENT_TIMESTAMP
+WHERE
+    playerUUID = NEW.playerUUID;
+
+END;
