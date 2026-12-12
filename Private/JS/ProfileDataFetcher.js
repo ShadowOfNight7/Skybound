@@ -2,7 +2,7 @@ import { requestHypixelAPI } from "./RequestHypixelAPI.js";
 import { writeToDatabase } from "./WriteToDatabase.js";
 import { detailedLog } from "../../Other/JS/DetailedLog.js";
 
-export async function playerProfilesFetcher(playerUUID, profileUUID) {
+export async function profileDataFetcher(playerUUID, profileUUID) {
     detailedLog("Searching for skyblock profiles, for the player with UUID: " + playerUUID);
 
     const pulledData = await requestHypixelAPI("skyblock/profile", {

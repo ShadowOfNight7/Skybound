@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 
 import { fileURLToPath } from "url";
 import { usernameToUUID } from "./UsernameToUUID.js";
-import { playerProfilesFetcher } from "./PlayerProfilesFetcher.js";
+import { playerDataFetcher } from "./PlayerDataFetcher.js";
 import { detailedLog } from "../../Other/JS/DetailedLog.js";
 import { writeToDatabase } from "./WriteToDatabase.js";
 
@@ -28,7 +28,7 @@ app.get("/api/pull-player-profile", async (req, res) => {
 
     detailedLog(`User searched for profiles from Hypixel player with UUID: ${playerUUID}`);
 
-    res.send(await playerProfilesFetcher(playerUUID));
+    res.send(await playerDataFetcher(playerUUID));
 });
 
 app.get("/api/username-to-uuid", async (req, res) => {
